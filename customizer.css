@@ -1,0 +1,89 @@
+/* Quick layout & visual refinements for Next Wave Tech Lab */
+
+/* Center page + gutters */
+.site, .wrap, .container, .site-main {
+  max-width: 1100px !important;
+  margin: 0 auto !important;
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+/* Header spacing */
+.site-header {
+  padding-top: 14px;
+  padding-bottom: 12px;
+}
+.site-title { margin: 0; font-size: 20px; line-height: 1.1; }
+
+/* Two-column layout with stable gutter */
+.site-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+.content-area, #primary { flex: 1 1 0; min-width: 0; }
+.sidebar, #secondary {
+  flex: 0 0 320px;
+  max-width: 320px;
+  box-sizing: border-box;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+/* Sidebar/widget padding */
+.sidebar .widget, #secondary .widget {
+  padding: 18px 12px;
+}
+
+/* Featured image responsiveness */
+.post-thumbnail img, .featured-image img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Hero / headline scaling */
+.entry-title, .featured .entry-title, .hero-title, h1, h2 {
+  font-size: 34px;
+  line-height: 1.12;
+  margin-top: 0;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+.entry-content p, .widget p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+/* CTA button */
+.wp-block-button__link, .button, .btn, .subscribe-button {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  line-height: 1;
+}
+.wp-block-button__link { background:#00a6ff; color:#fff; }
+
+/* Card / list spacing */
+.wp-block-latest-posts .wp-block-latest-posts__list li {
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Mobile adjustments */
+@media (max-width: 880px) {
+  .site-main { display: block; }
+  .sidebar, #secondary { width: 100%; max-width: none; margin-top: 24px; }
+  .entry-title, h1, h2 { font-size: 24px; }
+  .post-thumbnail img, .featured-image img { max-width: 100%; }
+}
