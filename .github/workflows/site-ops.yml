@@ -1,0 +1,46 @@
+name: Site Ops - Update Additional CSS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  update-custom-css:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Show basic info
+        run: |
+          echo "SITE_URL: ${{ secrets.SITE_URL }}"
+          echo "WP_USER: ${{ secrets.WP_USER }}"
+
+      - name: Update Additional CSS on WP
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          WP_USER:   ${{ secrets.WP_USER }}
+          WP_PASS:   ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          set -euo pipefail
+
+          # location of CSS file in the repo
+          CSS_FILE="${GITHUB_WORKSPACE}/customizer.css"
+          if [ ! -f "$CSS_FILE" ]; then
+            echo "ERROR: customizer.css not found in repo root. Create it and re-run." >&2
+            exit 2
+          fi
+
+          # Find existing custom_css post (WP stores Additional CSS as custom_css post type)
+          echo "Querying existing custom_css posts..."
+          POSTS_JSON=$(curl -s -u "$WP_USER:$WP_PASS" "$SITE_URL/wp-json/wp/v2/posts?type=custom_css")
+          EXISTING_ID=$(echo "$POSTS_JSON" | jq -r '.[0].id // empty')
+
+          if [ -n "$EXISTING_ID" ]; then
+            echo "Found existing custom_css post id: $EXISTING_ID — updating..."
+            curl -s -u "$WP_USER:$WP_PASS" -X POST --data-urlencode "content@${CSS_FILE}" -d "status=publish" "$SITE_URL/wp-json/wp/v2/posts/$EXISTING_ID" | jq
+            echo "Updated Additional CSS."
+          else
+            echo "No existing custom_css post found — creating a new one..."
+            curl -s -u "$WP_USER:$WP_PASS" -X POST --data-urlencode "content@${CSS_FILE}" -d "title=Additional CSS" -d "status=publish" "$SITE_URL/wp-json/wp/v2/posts?type=custom_css" | jq
+            echo "Created Additional CSS post."
+          fi
